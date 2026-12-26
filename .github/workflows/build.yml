@@ -7,13 +7,24 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@main
-        id: build
-        with:
-          target: Win64
-          sdk-version: nightly
-          generator: Visual Studio 17 2022
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Geode CLI & SDK
+        shell: pwsh
+        run: |
+          irm https://geode-sdk.org | iex
+          $env:Path += ";$env:LOCALAPPDATA\Geode\cli"
+          "$env:LOCALAPPDATA\Geode\cli" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
+          geode sdk install-binaries
+
+      - name: Build Mod
+        shell: pwsh
+        run: |
+          geode build
+
       - uses: actions/upload-artifact@v4
         with:
           name: ultra-optimizador-win64
-          path: ${{ steps.build.outputs.build-output }}
+          path: build/*.geode
