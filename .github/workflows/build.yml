@@ -11,13 +11,11 @@ jobs:
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
 
-      - name: Install Geode CLI & SDK
+      - name: Install & Build Geode Mod
         shell: pwsh
         run: |
           winget install --id GeodeSDK.GeodeCLI -e --accept-package-agreements --accept-source-agreements
-          $env:Path += ";$env:LOCALAPPDATA\Programs\Geode CLI;$env:ProgramFiles\Geode CLI"
-          "$env:LOCALAPPDATA\Programs\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
-          "$env:ProgramFiles\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
+          $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 
           New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd" | Out-Null
           New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
@@ -25,12 +23,8 @@ jobs:
           "win`n$env:USERPROFILE\gd\GeometryDash.exe`ndefault" | geode config setup
           geode sdk install nightly
           $env:GEODE_SDK = [System.Environment]::GetEnvironmentVariable("GEODE_SDK", "User")
-          "GEODE_SDK=$env:GEODE_SDK" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8
           geode sdk install-binaries
 
-      - name: Build Mod
-        shell: pwsh
-        run: |
           geode build -p win -- -G "Visual Studio 17 2022" -A x64
 
       - uses: actions/upload-artifact@v4
