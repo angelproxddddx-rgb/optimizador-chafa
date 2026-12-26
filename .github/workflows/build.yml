@@ -3,7 +3,15 @@ on:
   push:
   workflow_dispatch:
 jobs:
-  build:
-    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@v1
-    with:
-      platforms: windows
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: Win64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultra-optimizador-win64
+          path: ${{ steps.build.outputs.build-output }}
