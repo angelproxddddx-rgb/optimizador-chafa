@@ -18,7 +18,9 @@ jobs:
           $env:Path += ";$env:LOCALAPPDATA\Programs\Geode CLI;$env:ProgramFiles\Geode CLI"
           "$env:LOCALAPPDATA\Programs\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
           "$env:ProgramFiles\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
-          "`n" | geode config setup
+          New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd"
+          New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe"
+          "$env:USERPROFILE\gd" | geode config setup
           geode sdk install nightly
           geode sdk install-binaries
 
