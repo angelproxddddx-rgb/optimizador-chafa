@@ -11,7 +11,8 @@ jobs:
         id: build
         with:
           target: Win64
-          sdk-version: v5.0.0-beta.1
+          sdk-version: nightly
+          generator: Visual Studio 17 2022
       - uses: actions/upload-artifact@v4
         with:
           name: ultra-optimizador-win64
