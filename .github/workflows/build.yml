@@ -15,17 +15,19 @@ jobs:
         shell: pwsh
         run: |
           winget install --id GeodeSDK.GeodeCLI -e --accept-package-agreements --accept-source-agreements
-          $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+          $machinePath = [System.Environment]::GetEnvironmentVariable("Path","Machine")
+          $userPath = [System.Environment]::GetEnvironmentVariable("Path","User")
+          $env:Path = "$env:Path;$machinePath;$userPath"
 
           New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd" | Out-Null
           New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
 
           "win`n$env:USERPROFILE\gd\GeometryDash.exe`ndefault" | geode config setup
-          geode sdk install nightly
+          geode sdk install 5.0.0
           $env:GEODE_SDK = [System.Environment]::GetEnvironmentVariable("GEODE_SDK", "User")
           geode sdk install-binaries
 
-          geode build -p win -- -G "Visual Studio 17 2022"
+          geode build -p win -- -G Ninja -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
 
       - uses: actions/upload-artifact@v4
         with:
