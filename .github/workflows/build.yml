@@ -23,11 +23,12 @@ jobs:
           New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
 
           "win`n$env:USERPROFILE\gd\GeometryDash.exe`ndefault" | geode config setup
-          geode sdk install 5.0.0
+          geode sdk install nightly
           $env:GEODE_SDK = [System.Environment]::GetEnvironmentVariable("GEODE_SDK", "User")
           geode sdk install-binaries
 
-          geode build -p win -- -G Ninja -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
+          cmake --build build --config Release
 
       - uses: actions/upload-artifact@v4
         with:
