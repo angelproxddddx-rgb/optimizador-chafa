@@ -22,21 +22,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd" | Out-Null
           New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
 
-          $geodeConfigDir = "$env:LOCALAPPDATA\Geode"
-          New-Item -ItemType Directory -Force -Path $geodeConfigDir | Out-Null
-          $gdPathEscaped = "$env:USERPROFILE\gd".Replace('\', '\\')
-          @"
-          {
-            "current-profile": "default",
-            "profiles": {
-              "default": {
-                "gd-path": "$gdPathEscaped",
-                "platform": "win"
-              }
-            }
-          }
-          "@ | Out-File -FilePath "$geodeConfigDir\config.json" -Encoding utf8
-
+          "win`n$env:USERPROFILE\gd`ndefault" | geode config setup
           geode sdk install nightly
           geode sdk install-binaries
 
