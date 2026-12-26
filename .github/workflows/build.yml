@@ -18,8 +18,7 @@ jobs:
           $env:Path += ";$env:LOCALAPPDATA\Programs\Geode CLI;$env:ProgramFiles\Geode CLI"
           "$env:LOCALAPPDATA\Programs\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
           "$env:ProgramFiles\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
-          New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\geode-sdk"
-          geode config setup --path "$env:USERPROFILE\geode-sdk"
+          "`n" | geode config setup
           geode sdk install nightly
           geode sdk install-binaries
 
