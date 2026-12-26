@@ -14,15 +14,19 @@ jobs:
       - name: Install Geode CLI & SDK
         shell: pwsh
         run: |
-          irm https://geode-sdk.org | iex
-          $env:Path += ";$env:LOCALAPPDATA\Geode\cli"
-          "$env:LOCALAPPDATA\Geode\cli" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
+          $release = Invoke-RestMethod "https://github.com"
+          $asset = $release.assets | Where-Object { $_.name -like "*win*.zip" } | Select-Object -First 1
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile geode-cli.zip
+          Expand-Archive -Path geode-cli.zip -DestinationPath "$env:USERPROFILE\geode-cli" -Force
+          $env:Path += ";$env:USERPROFILE\geode-cli"
+          "$env:USERPROFILE\geode-cli" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
+          geode sdk install nightly
           geode sdk install-binaries
 
       - name: Build Mod
         shell: pwsh
         run: |
-          geode build
+          geode build -p windows -- -G "Visual Studio 17 2022"
 
       - uses: actions/upload-artifact@v4
         with:
