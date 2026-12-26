@@ -50,57 +50,23 @@ class $modify(UltraOptimizadorGameLayer, GJBaseGameLayer) {
         GJBaseGameLayer::createGroundLayer(ground, line);
         hideBackgroundAndGround(this);
     }
-
-    cocos2d::CCParticleSystemQuad* createParticle(
-        int objectType,
-        char const* plistName,
-        int tag,
-        cocos2d::tCCPositionType positionType
-    ) {
-        auto particle = GJBaseGameLayer::createParticle(objectType, plistName, tag, positionType);
-        hideParticle(particle);
-        return particle;
-    }
-
-    cocos2d::CCParticleSystemQuad* spawnParticle(
-        char const* plist,
-        int zOrder,
-        cocos2d::tCCPositionType positionType,
-        cocos2d::CCPoint position
-    ) {
-        auto particle = GJBaseGameLayer::spawnParticle(plist, zOrder, positionType, position);
-        hideParticle(particle);
-        return particle;
-    }
 };
 
 class $modify(UltraOptimizadorGameObject, GameObject) {
     void customSetup() {
         GameObject::customSetup();
+
         if (settingEnabled("layout-mode") && m_isDecoration) {
             setVisible(false);
         }
-    }
 
-    cocos2d::CCParticleSystemQuad* createAndAddParticle(
-        int objectType,
-        char const* plistName,
-        int tag,
-        cocos2d::tCCPositionType positionType
-    ) {
-        auto particle = GameObject::createAndAddParticle(objectType, plistName, tag, positionType);
-        hideParticle(particle);
-        return particle;
-    }
-
-    void createGlow(std::string frame) {
-        if (!settingEnabled("disable-glow")) {
-            GameObject::createGlow(frame);
+        if (settingEnabled("disable-glow") && m_glowSprite) {
+            m_glowSprite->setVisible(false);
         }
-    }
 
-    void setGlowOpacity(unsigned char opacity) {
-        GameObject::setGlowOpacity(settingEnabled("disable-glow") ? 0 : opacity);
+        if (settingEnabled("disable-particles") && m_particle) {
+            m_particle->setVisible(false);
+        }
     }
 };
 
