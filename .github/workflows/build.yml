@@ -24,6 +24,8 @@ jobs:
 
           "win`n$env:USERPROFILE\gd\GeometryDash.exe`ndefault" | geode config setup
           geode sdk install nightly
+          $env:GEODE_SDK = [System.Environment]::GetEnvironmentVariable("GEODE_SDK", "User")
+          "GEODE_SDK=$env:GEODE_SDK" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8
           geode sdk install-binaries
 
       - name: Build Mod
