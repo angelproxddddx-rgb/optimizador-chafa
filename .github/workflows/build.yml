@@ -22,7 +22,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd" | Out-Null
           New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
 
-          "win`n$env:USERPROFILE\gd`ndefault" | geode config setup
+          "win`n$env:USERPROFILE\gd\GeometryDash.exe`ndefault" | geode config setup
           geode sdk install nightly
           geode sdk install-binaries
 
