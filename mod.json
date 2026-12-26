@@ -1,0 +1,55 @@
+{
+  "geode": "5.0.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "usuario.ultra_optimizador",
+  "name": "Ultra Optimizador Extremo",
+  "version": "v2.0.0",
+  "developer": "Usuario",
+  "description": "Modo Potato extremo: reduce fondos, decoracion, shaders, particulas, estelas y efectos.",
+  "settings": {
+    "hide-bg-ground": {
+      "type": "bool",
+      "name": "Quitar Fondo y Suelo (Maximo FPS)",
+      "description": "Oculta el fondo, el suelo y el techo dejando visible el nivel.",
+      "default": true
+    },
+    "layout-mode": {
+      "type": "bool",
+      "name": "Ocultar decoracion sin colision (Modo Layout)",
+      "description": "Oculta los objetos que el juego marca como decorativos.",
+      "default": true
+    },
+    "disable-shaders": {
+      "type": "bool",
+      "name": "Quitar Shaders y filtros 2.2",
+      "description": "Desactiva la capa de shaders y filtros de pantalla.",
+      "default": true
+    },
+    "disable-particles": {
+      "type": "bool",
+      "name": "Quitar todas las particulas y ondas",
+      "description": "Oculta particulas del juego, efectos del jugador y ondas circulares.",
+      "default": true
+    },
+    "disable-trails": {
+      "type": "bool",
+      "name": "Quitar estelas y fantasmas",
+      "description": "Oculta las estelas del jugador, wave y particulas de rastro.",
+      "default": true
+    },
+    "disable-glow": {
+      "type": "bool",
+      "name": "Forzar sin Glow",
+      "description": "Evita crear y mostrar el brillo de los objetos.",
+      "default": true
+    },
+    "purge-cache": {
+      "type": "bool",
+      "name": "Limpiar memoria al salir de niveles",
+      "description": "Libera texturas que ya no estan siendo utilizadas al salir del nivel.",
+      "default": true
+    }
+  }
+}
