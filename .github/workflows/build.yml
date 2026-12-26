@@ -18,18 +18,34 @@ jobs:
           $env:Path += ";$env:LOCALAPPDATA\Programs\Geode CLI;$env:ProgramFiles\Geode CLI"
           "$env:LOCALAPPDATA\Programs\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
           "$env:ProgramFiles\Geode CLI" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8
-          New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd"
-          New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe"
-          "$env:USERPROFILE\gd" | geode config setup
+
+          New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\gd" | Out-Null
+          New-Item -ItemType File -Force -Path "$env:USERPROFILE\gd\GeometryDash.exe" | Out-Null
+
+          $geodeConfigDir = "$env:LOCALAPPDATA\Geode"
+          New-Item -ItemType Directory -Force -Path $geodeConfigDir | Out-Null
+          $gdPathEscaped = "$env:USERPROFILE\gd".Replace('\', '\\')
+          @"
+          {
+            "current-profile": "default",
+            "profiles": {
+              "default": {
+                "gd-path": "$gdPathEscaped",
+                "platform": "win"
+              }
+            }
+          }
+          "@ | Out-File -FilePath "$geodeConfigDir\config.json" -Encoding utf8
+
           geode sdk install nightly
           geode sdk install-binaries
 
       - name: Build Mod
         shell: pwsh
         run: |
-          geode build -p windows -- -G "Visual Studio 17 2022"
+          geode build -p win -- -G "Visual Studio 17 2022" -A x64
 
       - uses: actions/upload-artifact@v4
         with:
           name: ultra-optimizador-win64
-          path: build/*.geode
+          path: build/**/*.geode
