@@ -4,6 +4,7 @@
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/ShaderLayer.hpp>
+#include <Geode/modify/CCCircleWave.hpp>
 
 using namespace geode::prelude;
 
@@ -144,12 +145,17 @@ class $modify(UltraOptimizadorShaders, ShaderLayer) {
     }
 };
 
-class $modify(UltraOptimizadorPlayLayer, PlayLayer) {
-    void addCircle(CCCircleWave* circleWave) {
-        hideNode(circleWave, "disable-particles");
-        PlayLayer::addCircle(circleWave);
+class $modify(UltraOptimizadorCircleWave, CCCircleWave) {
+    bool init(float startRadius, float endRadius, float duration, bool fadeIn, bool easeOut) {
+        if (!CCCircleWave::init(startRadius, endRadius, duration, fadeIn, easeOut)) {
+            return false;
+        }
+        hideNode(this, "disable-particles");
+        return true;
     }
+};
 
+class $modify(UltraOptimizadorPlayLayer, PlayLayer) {
     void onQuit() {
         PlayLayer::onQuit();
         if (settingEnabled("purge-cache")) {
